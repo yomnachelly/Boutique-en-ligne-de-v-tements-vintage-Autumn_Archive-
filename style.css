@@ -1,0 +1,137 @@
+/* =========================================================
+   AUTUMN ARCHIVE - feuille de style externe (style.css)
+   Palette : crème #F8F3EA | beige #E8DCCB | rose #D8A7A0
+             terracotta #C47C63 | sauge #A8B5A0
+             chocolat #594438 | espresso #34251F
+   ========================================================= */
+
+/* ---------- 1. Sélecteur universel, héritage ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {                                   /* ces propriétés sont héritées par les enfants */
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #594438;
+  background-color: #F8F3EA;
+  padding-top: 70px;                     /* place pour l'en-tête fixe */
+}
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; color: #34251F; }
+img { width: 100%; display: block; }
+a { color: #C47C63; text-decoration: none; }
+a:hover { color: #34251F; text-decoration: none; }
+::selection { background-color: #D8A7A0; color: #34251F; }   /* pseudo-élément */
+
+/* ---------- 2. En-tête fixe (position: fixed, float, display) ---------- */
+#entete {
+  position: fixed; top: 0; left: 0; z-index: 100;
+  width: 100%; height: 70px; padding: 0 4%;
+  background-color: #34251F;
+  border-bottom: 3px solid #C47C63;
+}
+#entete .logo { float: left; line-height: 67px; font-family: Georgia, serif; font-size: 24px; letter-spacing: 4px; color: #F8F3EA; }
+#entete ul { float: right; list-style: none; }
+#entete li { display: inline-block; }                         /* menu horizontal */
+#entete li a {
+  display: block; padding: 0 18px; line-height: 67px;
+  font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #E8DCCB;
+  transition: background-color .3s, color .3s;                /* transition */
+}
+#entete li a:hover, #entete li a.actif { background-color: #C47C63; color: #F8F3EA; }
+
+/* ---------- 3. Conteneur et titres ---------- */
+.conteneur { width: 90%; max-width: 1100px; margin: 0 auto; padding: 60px 0; }
+.conteneur::after { content: ""; display: block; clear: both; }  /* pseudo-élément : annule les float */
+.titre { text-align: center; font-size: 38px; margin-bottom: 40px; }
+.titre::after { content: ""; display: block; width: 60px; height: 3px; margin: 12px auto 0; background-color: #D8A7A0; }
+
+/* ---------- 4. Composants Bootstrap personnalisés ---------- */
+/* Jumbotron : dégradé de fond + animation d'entrée */
+.jumbotron {
+  margin-bottom: 0; padding: 100px 8%; border-radius: 0; text-align: center;
+  background-image: linear-gradient(135deg, #E8DCCB, #D8A7A0);
+}
+.jumbotron h1 { font-size: 56px; animation: apparition 1.2s ease; }
+.jumbotron p { max-width: 600px; margin: 20px auto 30px; color: #34251F; }
+@keyframes apparition {
+  from { opacity: 0; margin-top: 30px; }
+  to   { opacity: 1; margin-top: 0; }
+}
+
+/* Boutons */
+.btn { border-radius: 0; letter-spacing: 2px; transition: background-color .3s, color .3s, border-color .3s; }
+.btn-autumn { background-color: #C47C63; border: 2px solid #C47C63; color: #F8F3EA; }
+.btn-autumn:hover { background-color: #34251F; border-color: #34251F; color: #F8F3EA; }
+.btn-contour { background-color: transparent; border: 2px solid #34251F; color: #34251F; }
+.btn-contour:hover { background-color: #34251F; color: #F8F3EA; }
+
+/* Alert */
+.alert { margin: 0 0 25px 0; padding: 14px 20px; border: none; border-radius: 0; text-align: center; background-color: #A8B5A0; color: #34251F; }
+
+/* Carrousel */
+.carousel-item img { height: 460px; object-fit: cover; }
+.carousel-caption { left: 15%; right: 15%; background-color: rgba(52, 37, 31, .7); }
+.carousel-caption h3 { color: #F8F3EA; }
+
+/* Modal */
+.modal-content { border-radius: 0; border-top: 5px solid #C47C63; background-color: #F8F3EA; }
+.modal-title { font-size: 26px; }
+
+/* ---------- 5. Section "À propos" (float) ---------- */
+.apropos p { margin-bottom: 16px; }
+.apropos img { float: left; width: 40%; margin: 0 40px 20px 0; border: 6px solid #E8DCCB; box-shadow: 6px 6px 0 #D8A7A0; }
+.apropos p:first-of-type::first-letter {                       /* pseudo-élément */
+  float: left; padding-right: 8px; font-family: Georgia, serif; font-size: 58px; line-height: 50px; color: #C47C63;
+}
+
+/* ---------- 6. Avantages (display: inline-block, sélecteurs + et >) ---------- */
+.avantage { display: inline-block; width: 22%; margin: 1.2%; padding: 20px; vertical-align: top; text-align: center; background-color: #fff; border-top: 4px solid #D8A7A0; transition: transform .3s; }
+.avantage + .avantage { border-top-color: #A8B5A0; }           /* sélecteur de frère adjacent */
+.avantage + .avantage + .avantage { border-top-color: #C47C63; }
+.avantage > h3 { font-size: 22px; margin-bottom: 8px; }
+.avantage:hover { transform: translateY(-6px); }               /* pseudo-classe */
+
+/* ---------- 7. Boutique : cartes ---------- */
+.grille { text-align: center; }
+.carte {
+  text-align: left;
+  display: inline-block; width: 30%; margin: 1.2%; vertical-align: top;
+  position: relative; overflow: hidden;
+  background-color: #fff; border: 1px solid #E8DCCB; border-radius: 0;
+  box-shadow: 0 4px 10px rgba(52, 37, 31, .15);
+  transition: transform .4s, box-shadow .4s;
+}
+.carte:hover { transform: translateY(-8px); box-shadow: 0 14px 24px rgba(52, 37, 31, .3); }
+.carte .photo { position: relative; height: 300px; overflow: hidden; }   /* overflow : cache le zoom */
+.carte .photo img { height: 300px; object-fit: cover; transition: transform .8s; }
+.carte:hover .photo img { transform: scale(1.08); }
+.etiquette { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 2px 12px; font-size: 12px; letter-spacing: 1px; background-color: #C47C63; color: #F8F3EA; }
+.carte:nth-child(even) .etiquette { background-color: #A8B5A0; color: #34251F; }   /* pairs / impairs */
+.carte .card-body { padding: 18px; }
+.carte small { color: #C47C63; text-transform: uppercase; letter-spacing: 2px; }
+.card-title { font-size: 22px; margin: 4px 0; }
+.prix { margin-bottom: 12px; font-family: Georgia, serif; font-size: 24px; color: #34251F; }
+
+/* ---------- 8. Formulaire de contact ---------- */
+.formulaire { float: left; width: 60%; }
+.infos { float: right; width: 34%; padding: 24px; background-color: #E8DCCB; border-left: 4px solid #C47C63; }
+.infos h3 { margin-bottom: 10px; }
+.infos p { margin-bottom: 10px; }
+fieldset { padding: 24px; border: 1px solid #D8A7A0; background-color: #fff; }
+legend { width: auto; padding: 0 10px; font-family: Georgia, serif; font-size: 22px; color: #34251F; }
+label { display: block; margin-bottom: 4px; font-size: 14px; letter-spacing: 1px; }
+input[type="text"], input[type="email"], select, textarea {     /* sélecteurs d'attribut */
+  width: 100%; margin-bottom: 18px; padding: 10px 12px;
+  font-family: inherit; font-size: 15px; color: #34251F;
+  background-color: #F8F3EA; border: 1px solid #E8DCCB;
+  transition: border-color .3s, box-shadow .3s;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: #C47C63; box-shadow: 0 0 6px #D8A7A0; }
+input::placeholder, textarea::placeholder { color: #594438; opacity: .5; }
+
+/* ---------- 9. Pied de page (dégradé) ---------- */
+#pied { padding: 40px 4%; text-align: center; color: #E8DCCB; background-image: linear-gradient(#34251F, #594438); }
+#pied p { margin-bottom: 6px; }
+#pied a { color: #D8A7A0; }
+#pied a:hover { color: #F8F3EA; }
+.logo-pied { font-family: Georgia, serif; font-size: 22px; letter-spacing: 4px; color: #F8F3EA; }
+.copyright { margin-top: 14px; font-size: 13px; opacity: .7; }
